@@ -1,0 +1,23 @@
+{
+  "name": "leetcode-dsa-js",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint .",
+    "format": "prettier -w .",
+    "check": "npm run lint && npm run test",
+    "new": "node scripts/new-problem.js",
+    "run": "node scripts/run.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "eslint": "^9.20.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.5.1"
+  }
+}
+
