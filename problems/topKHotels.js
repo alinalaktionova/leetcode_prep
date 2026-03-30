@@ -13,7 +13,7 @@ const topKHotels = (positiveKeywords, negativeKeywords, hotelIds, reviews, k) =>
     const positiveWordsSet = new Set(positiveKeywords.toLowerCase().split(/\s+/).filter(Boolean));
     const negativeKeywordsSet = new Set(negativeKeywords.toLowerCase().split(/\s+/).filter(Boolean));
 
-    const scoredHotels = []; // [hotelId, score]
+    const scoredHotels = new Map(); // hotelId: score
     for(let i = 0; i < reviews.length; i++) {
         const hotelId = hotelIds[i];
         const text = reviews[i].toLowerCase();
@@ -28,23 +28,19 @@ const topKHotels = (positiveKeywords, negativeKeywords, hotelIds, reviews, k) =>
                 score -= 1;
             }
         }
-        scoredHotels.push([hotelId, score]);
+        scoredHotels.set(hotelId, (scoredHotels.get(hotelId) || 0) + score);
     }
 
-    scoredHotels.sort((a, b) => {
+    const result = [...scoredHotels.entries()].
+    sort((a, b) => {
         if(a[1] !== b[1]) {
             return b[1] - a[1];
         } 
         return a[0] - b[0];
     })
+    .map(entry => entry[0]);
 
-    const result = [];
-
-    for(let i = 0; i < k; i++) {
-        result.push(scoredHotels[i][0]);
-    }
-
-    return result;
+    return result.slice(0, k);
 }
 
 // Test cases
